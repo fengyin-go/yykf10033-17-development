@@ -78,3 +78,38 @@ npm run dev
   `frontend/src/domain/<模块>.ts`，用于承载各模块的业务规则。
 - 列表接口统一返回 `{ items, total, page, size }`，动作接口统一返回 `{ ok, message }`。
 - 状态流转只允许在 `app/services` 里改，路由层不做业务判断。
+
+## 签约材料交付包（合同签订 → 放款核验）
+
+合同签订除普通清单导出外，还提供按**签约批次**导出材料的交付包，供放款经办核验
+签约材料并确认哪些合同可拨款。领域逻辑在 `app/services/signing.py`，接口在
+`app/routers/signing.py`（前缀 `/api/signing`），前端面板挂在合同签订与放款管理两个模块下。
+
+核心规则：
+
+- **附件版次与核准**：合同附件按版次登记；更换附件只生成“待核准”新版，不覆盖旧版。
+  重新核准后同类型旧版置为“已失效”，核准结果实时同步到放款待办的拨款资格。
+- **材料包固化**：登记签约批次时把交付清单（合同号、附件编号、版次、签字号）固化进
+  材料包并支持 ZIP 打包下载。旧材料包不能替代更换后的核准；附件换版后必须登记
+  新签字号材料包才能拨款。
+- **下载幂等**：刷新、重复下载、下载失败重试只改材料包自身的下载/失败计数，
+  绝不新增放款指令、不改变拨款资格（可用 `?fail=true` 模拟失败验证）。
+- **付款请求**：经办用实际合同号 + 当前核准附件版次发起；版次与材料包快照不一致即拒绝。
+  拨款成功后把采用的附件编号、版次、签字号、回执号固化到放款单。
+- **历史凭据**：已办理成功的放款永远可通过回执查到办理时的附件编号与签字号，
+  后续附件更换不改写历史凭据。
+
+| 接口 | 说明 |
+| --- | --- |
+| `GET /api/signing/attachments` | 合同附件版次与核准结果（可按 `contract_no` 过滤） |
+| `POST /api/signing/attachments/replace` | 更换附件，登记待核准新版 |
+| `POST /api/signing/attachments/{id}/approve` | 核准附件版次，旧版失效并同步放款待办 |
+| `GET/POST /api/signing/batches` | 查询/登记签约批次（登记即生成材料包） |
+| `GET /api/signing/packages` | 材料包与固化交付清单 |
+| `GET /api/signing/packages/{id}/download` | 打包下载 ZIP（`fail=true` 模拟失败） |
+| `GET /api/signing/disburse-todos` | 放款待办：实时拨款资格与材料包快照 |
+| `POST /api/signing/disburse/{id}/payment-request` | 用合同号+附件版次发起付款请求 |
+| `GET /api/signing/disburse/{id}/receipt` | 查询办理时采用的核准证明回执 |
+
+验收测试：`backend/tests/test_signing_package.py`（服务与 HTTP 层）、
+`backend/tests/e2e_signing_http.py`（起服务后的完整业务链路，30 项断言）。

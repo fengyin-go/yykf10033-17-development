@@ -84,3 +84,28 @@ body { margin: 0; background: #f6f8fb; color: #1f2937; }
 .cross-name { display: block; font-size: 13px; font-weight: 600; }
 .cross-value { font-size: 20px; color: var(--brand); }
 .cross-desc { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+
+/* 签约材料交付包 / 放款核验面板 */
+.signing-panel { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin: 16px 0; }
+.signing-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.signing-head h3, .signing-card h4 { margin: 0 0 6px; font-size: 15px; }
+.signing-desc { color: var(--muted); font-size: 12px; margin: 0 0 12px; max-width: 760px; }
+.signing-card { border: 1px solid #eef1f5; border-radius: 8px; padding: 12px; margin-top: 14px; background: #fcfdff; }
+.signing-message { border-radius: 6px; padding: 8px 12px; font-size: 13px; margin-bottom: 12px; border: 1px solid; }
+.signing-message.ok { color: #067647; background: #ecfdf3; border-color: #abefc6; }
+.signing-message.hold { color: #b42318; background: #fef3f2; border-color: #fecdca; }
+.tone { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
+.tone.ok { color: #067647; background: #ecfdf3; }
+.tone.hold { color: #b54708; background: #fffaeb; }
+.tone.done { color: #175cd3; background: #eff8ff; }
+.muted-text { color: var(--muted); font-size: 12px; }
+.hint-text { margin-top: 8px; line-height: 1.6; }
+.batch-pick { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.batch-option { display: flex; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; background: #fff; font-size: 13px; }
+.batch-option.disabled { opacity: 0.55; background: #f8fafc; }
+.batch-option small { margin-left: 4px; }
+.panel-actions { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.manifest-list { margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.8; }
+.receipt-grid { display: grid; grid-template-columns: 120px 1fr; gap: 6px 12px; margin: 8px 0 14px; }
+.receipt-grid dt { color: var(--muted); font-size: 12px; }
+.receipt-grid dd { margin: 0; font-size: 13px; }

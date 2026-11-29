@@ -110,6 +110,15 @@
       </div>
     </section>
 
+    <!-- 合同签订：签约批次材料交付包 -->
+    <SigningPackagesPanel
+      v-if="meta.key === 'contract'"
+      :contracts="rows.map((row) => ({ id: Number(row.id), status: String(row.status), 合同编号: String(row.合同编号) }))"
+    />
+
+    <!-- 放款管理：签约材料核验与付款请求 -->
+    <DisburseVerificationPanel v-if="meta.key === 'disburse'" />
+
     <footer class="page-foot">
       <span>共 {{ total }} 条{{ meta.name }}记录</span>
       <span v-if="errorMessage" class="error-text">{{ errorMessage }}</span>
@@ -128,6 +137,8 @@ import {
   runAction as applyAction,
   loadOverview,
 } from '@/api/backend-service'
+import SigningPackagesPanel from '@/components/SigningPackagesPanel.vue'
+import DisburseVerificationPanel from '@/components/DisburseVerificationPanel.vue'
 import type { EntryRow } from '@/data/types'
 
 // 跨模块联动关系映射
